@@ -1,12 +1,35 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import Navigation from "@/components/Navigation";
+import Hero from "@/components/Hero";
+import Philosophy from "@/components/Philosophy";
+import EcosystemModules from "@/components/EcosystemModules";
+import TechStack from "@/components/TechStack";
+import BlogIntegration from "@/components/BlogIntegration";
+import Roadmap from "@/components/Roadmap";
+import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="min-h-screen">
+      <Navigation />
+      <div id="hero">
+        <Hero />
       </div>
+      <div id="philosophy">
+        <Philosophy />
+      </div>
+      <div id="modules">
+        <EcosystemModules />
+      </div>
+      <div id="tech">
+        <TechStack />
+      </div>
+      <div id="resources">
+        <BlogIntegration />
+      </div>
+      <div id="roadmap">
+        <Roadmap />
+      </div>
+      <Footer />
     </div>
   );
 };
