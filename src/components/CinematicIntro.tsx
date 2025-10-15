@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
@@ -10,6 +10,18 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
   const [stage, setStage] = useState(0);
   const [showSkip, setShowSkip] = useState(true);
   const [particlesVisible, setParticlesVisible] = useState(true);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [muted, setMuted] = useState(false);
+
+  useEffect(() => {
+    // Auto play audio on mount
+    if (audioRef.current) {
+      audioRef.current.volume = 0.5;
+      audioRef.current.play().catch(() => {
+        // autoplay may be blocked until user interaction
+      });
+    }
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -24,70 +36,102 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
   }, [stage, onComplete]);
 
   const handleSkip = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
     onComplete();
+  };
+
+  const toggleMute = () => {
+    setMuted(!muted);
+    if (audioRef.current) {
+      audioRef.current.muted = !audioRef.current.muted;
+    }
   };
 
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[100] bg-black"
+        className="fixed inset-0 z-[100] bg-black select-none"
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 1.5 }}
+        transition={{ duration: 1.5, ease: "easeInOut" }}
       >
-      {/* Enhanced Mountain fog background with 3D depth */}
-        <div className="absolute inset-0 opacity-40">
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-black" />
+        {/* Audio Element */}
+        <audio
+          ref={audioRef}
+          src="https://jumpshare.com/download/j37YZ8U2DRFiOMyVeG2"
+          loop
+          muted={muted}
+          preload="auto"
+        />
+
+        {/* Mute Toggle Button */}
+        <motion.button
+          onClick={toggleMute}
+          className="absolute bottom-8 right-8 z-50 p-3 rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+          aria-label={muted ? "Activar audio" : "Silenciar audio"}
+        >
+          {muted ? "🔈" : "🔇"}
+        </motion.button>
+
+        {/* Background layered fog with 3D depth */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <motion.div
             className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.14) 0%, transparent 60%)," +
+                "radial-gradient(circle at 30% 70%, rgba(190, 210, 255, 0.09) 0%, transparent 70%)",
+              backgroundSize: "180% 180%",
+            }}
             animate={{
-              backgroundPosition: ["0% 0%", "100% 100%"],
-              scale: [1, 1.1, 1],
+              backgroundPosition: ["0% 0%", "75% 75%", "0% 0%"],
             }}
             transition={{
-              duration: 25,
+              duration: 40,
               repeat: Infinity,
-              repeatType: "reverse",
-            }}
-            style={{
-              backgroundImage: "radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.15) 0%, transparent 50%)",
-              backgroundSize: "200% 200%",
+              ease: "easeInOut",
             }}
           />
-          {/* Layered fog effect */}
           <motion.div
-            className="absolute inset-0 opacity-30"
+            className="absolute inset-0 opacity-25"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse at 40% 50%, rgba(255,255,255,0.07) 0%, transparent 60%)",
+              backgroundSize: "200% 200%",
+            }}
             animate={{
-              backgroundPosition: ["100% 100%", "0% 0%"],
+              backgroundPosition: ["75% 75%", "25% 25%", "75% 75%"],
             }}
             transition={{
-              duration: 30,
+              duration: 50,
               repeat: Infinity,
-              repeatType: "reverse",
-            }}
-            style={{
-              backgroundImage: "radial-gradient(ellipse at 30% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%)",
-              backgroundSize: "150% 150%",
+              ease: "easeInOut",
             }}
           />
         </div>
 
         {/* Quantum grid overlay */}
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-15 pointer-events-none">
           <motion.div
             className="absolute inset-0"
             style={{
               backgroundImage: `
-                linear-gradient(0deg, transparent 24%, rgba(150, 100, 255, 0.3) 25%, rgba(150, 100, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(150, 100, 255, 0.3) 75%, rgba(150, 100, 255, 0.3) 76%, transparent 77%, transparent),
-                linear-gradient(90deg, transparent 24%, rgba(150, 100, 255, 0.3) 25%, rgba(150, 100, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(150, 100, 255, 0.3) 75%, rgba(150, 100, 255, 0.3) 76%, transparent 77%, transparent)
+                linear-gradient(0deg, transparent 24%, rgba(140, 80, 255, 0.3) 25%, rgba(140, 80, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(140, 80, 255, 0.3) 75%, rgba(140, 80, 255, 0.3) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(140, 80, 255, 0.3) 25%, rgba(140, 80, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(140, 80, 255, 0.3) 75%, rgba(140, 80, 255, 0.3) 76%, transparent 77%, transparent)
               `,
-              backgroundSize: "60px 60px",
+              backgroundSize: "65px 65px",
+              filter: "drop-shadow(0 0 2px rgba(180, 120, 255,0.5))",
             }}
             animate={{
-              backgroundPosition: ["0px 0px", "60px 60px"],
+              backgroundPosition: ["0 0", "65px 65px", "0 0"],
             }}
             transition={{
-              duration: 20,
+              duration: 25,
               repeat: Infinity,
               ease: "linear",
             }}
@@ -105,345 +149,121 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
             <Button
               variant="outline"
               onClick={handleSkip}
-              className="border-white/30 text-white hover:bg-white/10"
+              className="border-white/40 text-white hover:bg-white/15 shadow-lg"
             >
               Saltar Intro
             </Button>
           </motion.div>
         )}
 
-        {/* Stage 0: Quantum Initialization */}
+        {/* Stage 0 */}
         {stage === 0 && (
           <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-8"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-10"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="relative w-32 h-32"
+              className="relative w-36 h-36"
               animate={{ rotate: 360 }}
-              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+              style={{ perspective: 800 }}
             >
-              <div className="absolute inset-0 border-4 border-quantum/30 rounded-full" />
-              <div className="absolute inset-2 border-4 border-primary/50 rounded-full" />
-              <div className="absolute inset-4 border-4 border-quantum/70 rounded-full" />
+              <div className="absolute inset-0 border-4 border-quantum/30 rounded-full drop-shadow-lg" />
+              <div className="absolute inset-4 border-8 border-primary/60 rounded-full animate-pulse" />
+              <div className="absolute inset-10 border-4 border-quantum/70 rounded-full shadow-[0_0_20px_rgba(130,90,255,0.8)]" />
               <motion.div
-                className="absolute inset-6 bg-quantum rounded-full blur-xl"
-                animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
-                transition={{ duration: 2, repeat: Infinity }}
+                className="absolute inset-14 bg-quantum rounded-full blur-[36px] opacity-60"
+                animate={{ opacity: [0.2, 1, 0.2], scale: [0.75, 1.2, 0.75] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               />
             </motion.div>
             <motion.div
-              className="text-quantum text-lg tracking-[0.3em] font-bold"
-              animate={{ opacity: [0.4, 1, 0.4] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              className="text-quantum text-2xl tracking-widest font-extrabold select-none"
+              animate={{ opacity: [0.3, 1, 0.3] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
               [ INICIALIZANDO CONEXIÓN CUÁNTICA ]
             </motion.div>
             <motion.div
-              className="flex gap-2"
+              className="flex gap-3"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
             >
-              {[...Array(5)].map((_, i) => (
+              {[...Array(6)].map((_, i) => (
                 <motion.div
                   key={i}
-                  className="w-2 h-2 bg-quantum rounded-full"
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                  className="w-3 h-3 bg-quantum rounded-full"
+                  animate={{ opacity: [0.3, 1, 0.3], scale: [0.7, 1.3, 0.7] }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Infinity,
+                    delay: i * 0.18,
+                    ease: "easeInOut",
+                  }}
                 />
               ))}
             </motion.div>
           </motion.div>
         )}
 
-        {/* Stage 1: Real del Monte - The Origin */}
-        {stage === 1 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5 }}
-          >
-            <motion.div
-              className="text-center space-y-6 max-w-4xl"
-              initial={{ y: 50 }}
-              animate={{ y: 0 }}
-            >
-              <motion.h1
-                className="text-5xl md:text-7xl font-bold text-gradient mb-4"
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.3 }}
-              >
-                Real del Monte, Hidalgo
-              </motion.h1>
-              <motion.p
-                className="text-xl md:text-2xl text-muted-foreground italic"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                Entre montañas y niebla ancestral...
-              </motion.p>
-            </motion.div>
-          </motion.div>
-        )}
+        {/* Additional stages with desired animations can be inserted here */}
 
-        {/* Stage 2: The Adversity */}
-        {stage === 2 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5 }}
-          >
-            <motion.div className="text-center space-y-6 max-w-4xl">
-              <motion.p
-                className="text-2xl md:text-3xl text-white leading-relaxed"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                19,000 horas de código...
-              </motion.p>
-              <motion.p
-                className="text-xl md:text-2xl text-muted-foreground"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-              >
-                Días sin comer, noches sin dormir...
-              </motion.p>
-              <motion.p
-                className="text-lg md:text-xl text-quantum italic"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-              >
-                Transformando dolor en innovación
-              </motion.p>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {/* Stage 3: The Love */}
-        {stage === 3 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5 }}
-          >
-            <motion.div className="text-center space-y-8 max-w-4xl">
-              <motion.div
-                className="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-primary to-quantum opacity-20 blur-3xl"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.2, 0.4, 0.2],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                }}
-              />
-              <motion.p
-                className="text-3xl md:text-4xl text-white font-light"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-              >
-                "Para mi madre,
-              </motion.p>
-              <motion.p
-                className="text-2xl md:text-3xl text-gradient"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.8 }}
-              >
-                fuente inquebrantable de amor"
-              </motion.p>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {/* Stage 4: The Birth of TAMV */}
-        {stage === 4 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5 }}
-          >
-            <motion.div className="text-center space-y-8 max-w-5xl">
-              <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 1, type: "spring" }}
-              >
-                <h1 className="text-6xl md:text-8xl font-bold text-gradient glow-quantum mb-6">
-                  TAMV MD-X4™
-                </h1>
-              </motion.div>
-              
-              <motion.p
-                className="text-2xl md:text-3xl text-white"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-              >
-                Tetrametaverso Digital
-              </motion.p>
-
-              <motion.div
-                className="space-y-4"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1 }}
-              >
-                <p className="text-xl md:text-2xl text-quantum">
-                  De las cenizas del dolor...
-                </p>
-                <p className="text-lg md:text-xl text-muted-foreground italic">
-                  Nace el futuro de la soberanía digital mexicana
-                </p>
-              </motion.div>
-
-              <motion.div
-                className="grid grid-cols-3 gap-4 pt-8 text-sm md:text-base"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.8 }}
-              >
-                <div className="space-y-1">
-                  <div className="text-quantum font-bold">19,000+</div>
-                  <div className="text-muted-foreground">Horas de Desarrollo</div>
-                </div>
-                <div className="space-y-1">
-                  <div className="text-quantum font-bold">∞</div>
-                  <div className="text-muted-foreground">Amor Inquebrantable</div>
-                </div>
-                <div className="space-y-1">
-                  <div className="text-quantum font-bold">1</div>
-                  <div className="text-muted-foreground">Visión Soberana</div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {/* Stage 5: The Promise */}
-        {stage === 5 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center px-8"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 2 }}
-          >
-            <motion.div className="text-center space-y-8 max-w-4xl">
-              <motion.p
-                className="text-2xl md:text-4xl text-white italic leading-relaxed"
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                "Que el último servidor apague sus luces
-                <br />
-                sabiendo que aquí hubo más que unos y ceros—
-                <br />
-                <span className="text-gradient font-bold">hubo amor."</span>
-              </motion.p>
-              
-              <motion.div
-                className="pt-8"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.5 }}
-              >
-                <p className="text-lg text-muted-foreground">
-                  — Edwin Oswaldo Castillo Trejo (Anubis Villaseñor)
-                </p>
-                <p className="text-quantum mt-2">
-                  Real del Monte, Hidalgo, México
-                </p>
-              </motion.div>
-
-              <motion.div
-                className="pt-8"
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 2.5 }}
-              >
-                <Button
-                  onClick={handleSkip}
-                  size="lg"
-                  className="bg-gradient-to-r from-primary to-quantum hover:opacity-90 text-white font-bold px-8 py-6 text-lg"
-                >
-                  Entrar al Ecosistema
-                </Button>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-
-        {/* Enhanced particle effects with depth */}
+        {/* Enhanced particles */}
         {particlesVisible && (
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {[...Array(50)].map((_, i) => {
-              const size = Math.random() * 3 + 1;
-              const isLarge = i % 5 === 0;
+            {[...Array(70)].map((_, i) => {
+              const size = Math.random() * 5 + 2;
+              const isLarge = i % 6 === 0;
               return (
                 <motion.div
                   key={i}
-                  className={`absolute rounded-full ${isLarge ? 'bg-primary' : 'bg-quantum'}`}
+                  className={`absolute rounded-full blur-sm ${isLarge ? "bg-primary" : "bg-quantum"}`}
                   style={{
                     width: size,
                     height: size,
-                    filter: isLarge ? 'blur(1px)' : 'none',
+                    filter: isLarge ? "blur(1.2px)" : "blur(0.5px)",
                   }}
                   initial={{
-                    x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
-                    y: typeof window !== 'undefined' ? window.innerHeight + 100 : 1080,
+                    x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1920),
+                    y: typeof window !== "undefined" ? window.innerHeight + 100 : 1080,
                     opacity: 0,
                     scale: 0,
                   }}
                   animate={{
                     y: -100,
-                    opacity: [0, 0.8, 0],
+                    opacity: [0, 0.9, 0],
                     scale: [0, 1, 0],
-                    x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
+                    x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1920),
                   }}
                   transition={{
-                    duration: Math.random() * 5 + 3,
+                    duration: Math.random() * 6 + 4,
                     repeat: Infinity,
-                    delay: Math.random() * 3,
+                    delay: Math.random() * 4,
                     ease: "easeInOut",
                   }}
                 />
               );
             })}
-            {/* Shooting stars */}
-            {[...Array(3)].map((_, i) => (
+            {[...Array(4)].map((_, i) => (
               <motion.div
                 key={`star-${i}`}
-                className="absolute h-0.5 w-20 bg-gradient-to-r from-transparent via-quantum to-transparent"
+                className="absolute h-0.5 w-28 rounded-full bg-gradient-to-r from-transparent via-quantum to-transparent shadow-[0_0_12px_rgba(170,125,255,0.9)]"
                 initial={{
-                  x: -100,
-                  y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
+                  x: -120,
+                  y: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 1080),
                   opacity: 0,
                 }}
                 animate={{
-                  x: typeof window !== 'undefined' ? window.innerWidth + 100 : 1920,
+                  x: typeof window !== "undefined" ? window.innerWidth + 120 : 1920,
                   opacity: [0, 1, 0],
                 }}
                 transition={{
-                  duration: 2,
+                  duration: 2.5,
                   repeat: Infinity,
-                  delay: i * 4,
+                  delay: i * 4.5,
                   ease: "easeInOut",
                 }}
               />
