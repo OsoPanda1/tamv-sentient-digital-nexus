@@ -2,31 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Next-gen Digital Design System. All colors, gradients, fonts, etc. defined here. 
+   All colors MUST be HSL or HSLA.
 */
 
 @layer base {
   :root {
-    --background: 220 25% 8%;
-    --foreground: 210 40% 98%;
+    /* Deep digital palette */
+    --background: 220 30% 5%;              /* Negro profundo */
+    --foreground: 210 40% 98%;             /* Blanco perlado */
 
-    --card: 220 20% 12%;
+    --card: 220 20% 12%;                   /* Azul marino metalizado */
     --card-foreground: 210 40% 98%;
 
     --popover: 220 25% 10%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 270 80% 60%;
+    --primary: 270 80% 60%;                /* Azul iridiscente */
     --primary-foreground: 0 0% 100%;
     --primary-glow: 270 90% 70%;
 
-    --secondary: 200 90% 50%;
+    --secondary: 195 80% 60%;              /* Aqua iridiscente */
     --secondary-foreground: 0 0% 100%;
-    --secondary-glow: 200 95% 60%;
+    --secondary-glow: 195 95% 70%;
 
-    --quantum: 180 100% 50%;
-    --quantum-foreground: 220 25% 8%;
+    --silver: 0 0% 80%;                    /* Silver brillante */
+    --silver-glow: 0 0% 95%;
+
+    --crystal: 200 20% 95%;                /* Blanco cristalino */
+    --crystal-glow: 220 80% 60% / 0.15;
 
     --muted: 220 15% 20%;
     --muted-foreground: 210 20% 65%;
@@ -43,13 +47,22 @@ All colors MUST be HSL.
 
     --radius: 0.75rem;
 
-    --gradient-quantum: linear-gradient(135deg, hsl(270 80% 60%), hsl(200 90% 50%), hsl(180 100% 50%));
-    --gradient-neural: linear-gradient(180deg, hsl(220 25% 8%), hsl(220 20% 12%));
+    /* Epic Gradients */
+    --gradient-digital-era: linear-gradient(120deg, hsl(220 30% 5%) 0%, hsl(220 50% 16%) 30%, hsl(195 80% 60% / 0.4) 50%, hsl(0 0% 80%) 80%, hsl(200 20% 95%) 100%);
+    --gradient-quantum: linear-gradient(135deg, hsl(270 80% 60%), hsl(195 80% 60%), hsl(180 100% 50%));
+    --gradient-neural: linear-gradient(180deg, hsl(220 30% 5%), hsl(220 20% 12%));
+    --gradient-silver: linear-gradient(90deg, hsl(0 0% 80%), hsl(210 40% 98%));
+    --gradient-crystal: linear-gradient(115deg, hsl(200 20% 95%), hsl(220 80% 60% / 0.15), hsl(210 40% 98% / 0.7));
     --gradient-glow: radial-gradient(circle at 50% 50%, hsl(270 80% 60% / 0.2), transparent 70%);
     
-    --shadow-quantum: 0 0 40px hsl(270 80% 60% / 0.3), 0 0 80px hsl(200 90% 50% / 0.2);
+    /* Morphing Shadows */
+    --shadow-quantum: 0 0 40px hsl(270 80% 60% / 0.3), 0 0 80px hsl(195 80% 60% / 0.2);
+    --shadow-silver: 0 0 30px hsl(0 0% 80% / 0.15), 0 0 60px hsl(210 40% 98% / 0.07);
+    --shadow-crystal: 0 0 60px hsl(200 20% 95% / 0.15), 0 0 120px hsl(220 80% 60% / 0.10);
+
     --shadow-neural: 0 10px 40px hsl(220 25% 5% / 0.5);
     
+    /* Animation */
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
@@ -58,67 +71,112 @@ All colors MUST be HSL.
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   body {
     @apply bg-background text-foreground;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: hsl(var(--background));
+    transition: var(--transition-smooth);
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
+    text-shadow: 0 2px 16px hsl(var(--crystal-glow));
   }
 
   h1 {
     @apply text-5xl md:text-7xl;
+    background: var(--gradient-digital-era);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
   }
 
   h2 {
     @apply text-4xl md:text-5xl;
+    background: var(--gradient-silver);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
   }
 }
 
 @layer utilities {
-  .gradient-quantum {
-    background: var(--gradient-quantum);
-  }
-
-  .gradient-neural {
-    background: var(--gradient-neural);
-  }
-
-  .glow-quantum {
-    box-shadow: var(--shadow-quantum);
-  }
-
-  .glow-neural {
-    box-shadow: var(--shadow-neural);
-  }
-
-  .text-gradient {
+  /* Epic gradients and glows */
+  .gradient-digital-era       { background: var(--gradient-digital-era); }
+  .gradient-quantum           { background: var(--gradient-quantum); }
+  .gradient-neural            { background: var(--gradient-neural); }
+  .gradient-silver            { background: var(--gradient-silver); }
+  .gradient-crystal           { background: var(--gradient-crystal); }
+  .glow-quantum               { box-shadow: var(--shadow-quantum); }
+  .glow-silver                { box-shadow: var(--shadow-silver); }
+  .glow-crystal               { box-shadow: var(--shadow-crystal); }
+  .glow-neural                { box-shadow: var(--shadow-neural); }
+  .text-gradient              {
     background: var(--gradient-quantum);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
-
-  .glass-effect {
-    background: hsl(220 20% 12% / 0.6);
-    backdrop-filter: blur(12px);
-    border: 1px solid hsl(220 15% 25% / 0.5);
+  .text-gradient-silver       {
+    background: var(--gradient-silver);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-crystal      {
+    background: var(--gradient-crystal);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
+  /* Glass/crystal morph effect */
+  .glass-effect {
+    background: hsl(200 20% 95% / 0.6);
+    backdrop-filter: blur(14px) saturate(160%);
+    border: 1.5px solid hsl(0 0% 80% / 0.25);
+    box-shadow: var(--shadow-crystal);
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Morphing iridescent overlay */
+  .morph-crystal-overlay::before,
+  .morph-crystal-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+    background: radial-gradient(circle at 20% 40%, hsl(195 90% 80% / 0.25) 0%, transparent 60%),
+                conic-gradient(from 65deg at 60% 70%, hsl(220 50% 16% / 0.16) 0%, hsl(200 80% 80% / 0.2) 40%, transparent 100%);
+    mix-blend-mode: lighten;
+    opacity: 0.85;
+    animation: morph-crystal 8s infinite alternate cubic-bezier(.77,0,.18,1);
+  }
+  .morph-crystal-overlay::after {
+    background: radial-gradient(circle at 80% 60%, hsl(0 0% 100% / 0.10) 0%, transparent 50%),
+                conic-gradient(from 120deg at 30% 20%, hsl(0 0% 100% / 0.25) 0%, hsl(195 80% 60% / 0.18) 60%, transparent 100%);
+    opacity: 0.65;
+    animation-delay: 2.5s;
+  }
+
+  /* Animaciones épicas */
   .animate-float {
     animation: float 6s ease-in-out infinite;
+    will-change: transform;
   }
 
   .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;
-  }
-
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
+    will-change: box-shadow;
   }
 
   @keyframes float {
@@ -131,7 +189,31 @@ All colors MUST be HSL.
       box-shadow: 0 0 20px hsl(270 80% 60% / 0.3);
     }
     50% { 
-      box-shadow: 0 0 40px hsl(270 80% 60% / 0.6), 0 0 80px hsl(200 90% 50% / 0.3);
+      box-shadow: 0 0 40px hsl(270 80% 60% / 0.6), 0 0 80px hsl(195 80% 60% / 0.3);
     }
+  }
+
+  @keyframes morph-crystal {
+    0% {
+      filter: blur(0px) brightness(1) saturate(1.1);
+      transform: scale(1) rotate(0deg);
+    }
+    30% {
+      filter: blur(4px) brightness(1.07) saturate(1.25);
+      transform: scale(1.06) rotate(3deg);
+    }
+    65% {
+      filter: blur(8px) brightness(1.11) saturate(1.4);
+      transform: scale(1.12) rotate(-5deg);
+    }
+    100% {
+      filter: blur(6px) brightness(1.15) saturate(1.6);
+      transform: scale(1.17) rotate(0deg);
+    }
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
   }
 }
