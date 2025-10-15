@@ -26,8 +26,9 @@ const Navigation = () => {
     { label: "Inicio", id: "hero" },
     { label: "Filosofía", id: "philosophy" },
     { label: "Módulos", id: "modules" },
-    { label: "Tecnología", id: "tech" },
-    { label: "Recursos", id: "resources" },
+    { label: "Arquitectura", id: "arquitectura-tecnica" },
+    { label: "Seguridad", id: "seguridad" },
+    { label: "Casos de Uso", id: "casos-uso" },
     { label: "Roadmap", id: "roadmap" },
   ];
 

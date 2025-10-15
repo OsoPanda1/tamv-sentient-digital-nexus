@@ -2,7 +2,11 @@ import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import Philosophy from "@/components/Philosophy";
 import EcosystemModules from "@/components/EcosystemModules";
+import TechnicalArchitecture from "@/components/TechnicalArchitecture";
 import TechStack from "@/components/TechStack";
+import SecurityInfrastructure from "@/components/SecurityInfrastructure";
+import ComplianceCertifications from "@/components/ComplianceCertifications";
+import GlobalUseCases from "@/components/GlobalUseCases";
 import BlogIntegration from "@/components/BlogIntegration";
 import Roadmap from "@/components/Roadmap";
 import Footer from "@/components/Footer";
@@ -20,8 +24,20 @@ const Index = () => {
       <div id="modules">
         <EcosystemModules />
       </div>
+      <div id="arquitectura-tecnica">
+        <TechnicalArchitecture />
+      </div>
       <div id="tech">
         <TechStack />
+      </div>
+      <div id="seguridad">
+        <SecurityInfrastructure />
+      </div>
+      <div id="cumplimiento">
+        <ComplianceCertifications />
+      </div>
+      <div id="casos-uso">
+        <GlobalUseCases />
       </div>
       <div id="resources">
         <BlogIntegration />
