@@ -9,15 +9,16 @@ interface CinematicIntroProps {
 const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
   const [stage, setStage] = useState(0);
   const [showSkip, setShowSkip] = useState(true);
+  const [particlesVisible, setParticlesVisible] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (stage < 5) {
+      if (stage < 6) {
         setStage(stage + 1);
       } else {
         onComplete();
       }
-    }, stage === 0 ? 2000 : stage === 4 ? 4000 : 3500);
+    }, stage === 0 ? 2500 : stage === 5 ? 5000 : 4000);
 
     return () => clearTimeout(timer);
   }, [stage, onComplete]);
@@ -34,22 +35,61 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
         exit={{ opacity: 0 }}
         transition={{ duration: 1.5 }}
       >
-        {/* Mountain fog background */}
-        <div className="absolute inset-0 opacity-30">
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-800 to-black" />
+      {/* Enhanced Mountain fog background with 3D depth */}
+        <div className="absolute inset-0 opacity-40">
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-black" />
           <motion.div
             className="absolute inset-0"
             animate={{
               backgroundPosition: ["0% 0%", "100% 100%"],
+              scale: [1, 1.1, 1],
             }}
             transition={{
-              duration: 20,
+              duration: 25,
               repeat: Infinity,
               repeatType: "reverse",
             }}
             style={{
-              backgroundImage: "radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.1) 0%, transparent 50%)",
+              backgroundImage: "radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.15) 0%, transparent 50%)",
               backgroundSize: "200% 200%",
+            }}
+          />
+          {/* Layered fog effect */}
+          <motion.div
+            className="absolute inset-0 opacity-30"
+            animate={{
+              backgroundPosition: ["100% 100%", "0% 0%"],
+            }}
+            transition={{
+              duration: 30,
+              repeat: Infinity,
+              repeatType: "reverse",
+            }}
+            style={{
+              backgroundImage: "radial-gradient(ellipse at 30% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%)",
+              backgroundSize: "150% 150%",
+            }}
+          />
+        </div>
+
+        {/* Quantum grid overlay */}
+        <div className="absolute inset-0 opacity-10">
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `
+                linear-gradient(0deg, transparent 24%, rgba(150, 100, 255, 0.3) 25%, rgba(150, 100, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(150, 100, 255, 0.3) 75%, rgba(150, 100, 255, 0.3) 76%, transparent 77%, transparent),
+                linear-gradient(90deg, transparent 24%, rgba(150, 100, 255, 0.3) 25%, rgba(150, 100, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(150, 100, 255, 0.3) 75%, rgba(150, 100, 255, 0.3) 76%, transparent 77%, transparent)
+              `,
+              backgroundSize: "60px 60px",
+            }}
+            animate={{
+              backgroundPosition: ["0px 0px", "60px 60px"],
+            }}
+            transition={{
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear",
             }}
           />
         </div>
@@ -72,20 +112,49 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
           </motion.div>
         )}
 
-        {/* Stage 0: Darkness with sound effect suggestion */}
+        {/* Stage 0: Quantum Initialization */}
         {stage === 0 && (
           <motion.div
-            className="absolute inset-0 flex items-center justify-center"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
           >
             <motion.div
-              className="text-quantum text-sm tracking-widest"
-              animate={{ opacity: [0.3, 1, 0.3] }}
+              className="relative w-32 h-32"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+            >
+              <div className="absolute inset-0 border-4 border-quantum/30 rounded-full" />
+              <div className="absolute inset-2 border-4 border-primary/50 rounded-full" />
+              <div className="absolute inset-4 border-4 border-quantum/70 rounded-full" />
+              <motion.div
+                className="absolute inset-6 bg-quantum rounded-full blur-xl"
+                animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }}
+                transition={{ duration: 2, repeat: Infinity }}
+              />
+            </motion.div>
+            <motion.div
+              className="text-quantum text-lg tracking-[0.3em] font-bold"
+              animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              [ INICIANDO CONEXIÓN CUÁNTICA ]
+              [ INICIALIZANDO CONEXIÓN CUÁNTICA ]
+            </motion.div>
+            <motion.div
+              className="flex gap-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1 }}
+            >
+              {[...Array(5)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="w-2 h-2 bg-quantum rounded-full"
+                  animate={{ opacity: [0.3, 1, 0.3] }}
+                  transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
+                />
+              ))}
             </motion.div>
           </motion.div>
         )}
@@ -321,29 +390,66 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
           </motion.div>
         )}
 
-        {/* Particle effects */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 bg-quantum rounded-full"
-              initial={{
-                x: Math.random() * window.innerWidth,
-                y: window.innerHeight + 100,
-                opacity: 0,
-              }}
-              animate={{
-                y: -100,
-                opacity: [0, 1, 0],
-              }}
-              transition={{
-                duration: Math.random() * 3 + 2,
-                repeat: Infinity,
-                delay: Math.random() * 5,
-              }}
-            />
-          ))}
-        </div>
+        {/* Enhanced particle effects with depth */}
+        {particlesVisible && (
+          <div className="absolute inset-0 overflow-hidden pointer-events-none">
+            {[...Array(50)].map((_, i) => {
+              const size = Math.random() * 3 + 1;
+              const isLarge = i % 5 === 0;
+              return (
+                <motion.div
+                  key={i}
+                  className={`absolute rounded-full ${isLarge ? 'bg-primary' : 'bg-quantum'}`}
+                  style={{
+                    width: size,
+                    height: size,
+                    filter: isLarge ? 'blur(1px)' : 'none',
+                  }}
+                  initial={{
+                    x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
+                    y: typeof window !== 'undefined' ? window.innerHeight + 100 : 1080,
+                    opacity: 0,
+                    scale: 0,
+                  }}
+                  animate={{
+                    y: -100,
+                    opacity: [0, 0.8, 0],
+                    scale: [0, 1, 0],
+                    x: Math.random() * (typeof window !== 'undefined' ? window.innerWidth : 1920),
+                  }}
+                  transition={{
+                    duration: Math.random() * 5 + 3,
+                    repeat: Infinity,
+                    delay: Math.random() * 3,
+                    ease: "easeInOut",
+                  }}
+                />
+              );
+            })}
+            {/* Shooting stars */}
+            {[...Array(3)].map((_, i) => (
+              <motion.div
+                key={`star-${i}`}
+                className="absolute h-0.5 w-20 bg-gradient-to-r from-transparent via-quantum to-transparent"
+                initial={{
+                  x: -100,
+                  y: Math.random() * (typeof window !== 'undefined' ? window.innerHeight : 1080),
+                  opacity: 0,
+                }}
+                animate={{
+                  x: typeof window !== 'undefined' ? window.innerWidth + 100 : 1920,
+                  opacity: [0, 1, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  delay: i * 4,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
+          </div>
+        )}
       </motion.div>
     </AnimatePresence>
   );

@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Brain, Shield, Sparkles, Globe } from "lucide-react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import heroBackground from "@/assets/hero-background.jpg";
 
 const Hero = () => {
@@ -50,15 +52,24 @@ const Hero = () => {
           </p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-            <Button variant="hero" size="lg" className="text-lg px-8 py-6">
-              <Globe className="w-5 h-5" />
-              Explorar Ecosistema
+          <motion.div
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+          >
+            <Button variant="hero" size="lg" className="text-lg px-8 py-6" asChild>
+              <Link to="/ecosystem">
+                <Globe className="w-5 h-5" />
+                Explorar Ecosistema
+              </Link>
             </Button>
-            <Button variant="neural" size="lg" className="text-lg px-8 py-6">
-              Documentación Técnica
+            <Button variant="neural" size="lg" className="text-lg px-8 py-6" asChild>
+              <Link to="/architecture">
+                Documentación Técnica
+              </Link>
             </Button>
-          </div>
+          </motion.div>
 
           {/* Features Grid */}
           <div className="grid md:grid-cols-3 gap-6 pt-12">
