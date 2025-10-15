@@ -24,6 +24,7 @@ const Navigation = () => {
 
   const navItems = [
     { label: "Inicio", id: "hero" },
+    { label: "Korima Codex", id: "korima" },
     { label: "Filosofía", id: "philosophy" },
     { label: "Módulos", id: "modules" },
     { label: "Arquitectura", id: "arquitectura-tecnica" },
