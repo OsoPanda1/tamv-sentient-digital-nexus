@@ -26,39 +26,40 @@
     --secondary-foreground: 0 0% 100%;
     --secondary-glow: 195 95% 70%;
 
-    --crystal: 250 25% 80%;                    /* Crystal-glow */
-    --crystal-glow: 245 70% 65%;
+    /* Crystal Colors - Reemplazo completo de grises y plateados */
+    --crystal-glow: 180 60% 85%;           /* Crystal glow principal */
+    --crystal-lowgreen: 160 50% 75%;       /* Crystal lowgreen secundario */
+    --crystal-accent: 170 70% 80%;         /* Crystal accent */
+    --crystal-muted: 180 30% 20%;          /* Crystal para fondos */
+    --crystal-border: 180 40% 40%;         /* Crystal para bordes */
 
-    --crystal: 200 20% 95%;                /* Crystal-glow */
-    --crystal-glow: 220 80% 60% / 0.15;
+    --muted: 180 25% 18%;                  /* Crystal muted */
+    --muted-foreground: 180 40% 75%;       /* Crystal muted foreground */
 
-    --muted: 220 15% 20%;
-    --muted-foreground: 210 20% 65%;
-
-    --accent: 280 85% 65%;
+    --accent: 170 75% 65%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 15% 25%;
-    --input: 220 15% 25%;
-    --ring: 270 80% 60%;
+    --border: 180 35% 35%;                 /* Crystal border */
+    --input: 180 30% 25%;                  /* Crystal input */
+    --ring: 180 70% 70%;                   /* Crystal ring */
 
     --radius: 0.75rem;
 
-    /* Epic Gradients */
-    --gradient-digital-era: linear-gradient(120deg, hsl(220 30% 5%) 0%, hsl(220 50% 16%) 30%, hsl(195 80% 60% / 0.4) 50%, hsl(0 0% 80%) 80%, hsl(200 20% 95%) 100%);
+    /* Epic Gradients - Actualizados con crystal */
+    --gradient-digital-era: linear-gradient(120deg, hsl(220 30% 5%) 0%, hsl(220 50% 16%) 30%, hsl(195 80% 60% / 0.4) 50%, hsl(180 60% 85%) 80%, hsl(180 60% 85%) 100%);
     --gradient-quantum: linear-gradient(135deg, hsl(270 80% 60%), hsl(195 80% 60%), hsl(180 100% 50%));
     --gradient-neural: linear-gradient(180deg, hsl(220 30% 5%), hsl(220 20% 12%));
-    --gradient-silver: linear-gradient(90deg, hsl(0 0% 80%), hsl(210 40% 98%));
-    --gradient-crystal: linear-gradient(115deg, hsl(200 20% 95%), hsl(220 80% 60% / 0.15), hsl(210 40% 98% / 0.7));
-    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(270 80% 60% / 0.2), transparent 70%);
+    --gradient-crystal: linear-gradient(115deg, hsl(180 60% 85%), hsl(160 50% 75% / 0.4), hsl(170 70% 80% / 0.7));
+    --gradient-crystal-lowgreen: linear-gradient(135deg, hsl(160 50% 75%), hsl(170 70% 80%), hsl(180 60% 85%));
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(180 60% 85% / 0.3), transparent 70%);
     
-    /* Morphing Shadows */
+    /* Morphing Shadows - Actualizados con crystal */
     --shadow-quantum: 0 0 40px hsl(270 80% 60% / 0.3), 0 0 80px hsl(195 80% 60% / 0.2);
-    --shadow-Aqua: 0 0 30px hsl(0 0% 80% / 0.15), 0 0 60px hsl(210 40% 98% / 0.07);
-    --shadow-crystal: 0 0 60px hsl(200 20% 95% / 0.15), 0 0 120px hsl(220 80% 60% / 0.10);
+    --shadow-crystal: 0 0 30px hsl(180 60% 85% / 0.25), 0 0 60px hsl(160 50% 75% / 0.15);
+    --shadow-crystal-glow: 0 0 60px hsl(180 60% 85% / 0.25), 0 0 120px hsl(170 70% 80% / 0.2);
 
     --shadow-neural: 0 10px 40px hsl(220 25% 5% / 0.5);
     
@@ -83,7 +84,7 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
-    text-shadow: 0 2px 16px hsl(var(--crystal-glow));
+    text-shadow: 0 2px 16px hsl(var(--crystal-glow) / 0.4);
   }
 
   h1 {
@@ -97,7 +98,7 @@
 
   h2 {
     @apply text-4xl md:text-5xl;
-    background: var(--gradient-black);
+    background: var(--gradient-crystal);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -110,20 +111,15 @@
   .gradient-digital-era       { background: var(--gradient-digital-era); }
   .gradient-quantum           { background: var(--gradient-quantum); }
   .gradient-neural            { background: var(--gradient-neural); }
-  .gradient-metal-blue        { background: var(--gradient-metal-blue); }
   .gradient-crystal           { background: var(--gradient-crystal); }
+  .gradient-crystal-lowgreen  { background: var(--gradient-crystal-lowgreen); }
   .glow-quantum               { box-shadow: var(--shadow-quantum); }
-  .glow-silver                { box-shadow: var(--shadow-silver); }
   .glow-crystal               { box-shadow: var(--shadow-crystal); }
+  .glow-crystal-glow          { box-shadow: var(--shadow-crystal-glow); }
   .glow-neural                { box-shadow: var(--shadow-neural); }
+  
   .text-gradient              {
     background: var(--gradient-quantum);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .text-gradient-silver       {
-    background: var(--gradient-silver);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -134,19 +130,39 @@
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+  .text-gradient-crystal-lowgreen {
+    background: var(--gradient-crystal-lowgreen);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
 
   /* Glass/crystal morph effect */
   .glass-effect {
-    background: hsl(200 20% 95% / 0.6);
-    backdrop-filter: blur(14px) saturate(160%);
-    border: 1.5px solid hsl(0 0% 80% / 0.25);
+    background: hsl(180 60% 85% / 0.08);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid hsl(180 40% 40% / 0.2);
     box-shadow: var(--shadow-crystal);
     isolation: isolate;
     position: relative;
     overflow: hidden;
   }
 
-  /* Morphing iridescent overlay */
+  /* Enhanced crystal overlay */
+  .crystal-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, hsl(180 60% 85% / 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, hsl(160 50% 75% / 0.1) 0%, transparent 50%),
+      linear-gradient(135deg, hsl(170 70% 80% / 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  /* Morphing crystal overlay */
   .morph-crystal-overlay::before,
   .morph-crystal-overlay::after {
     content: "";
@@ -155,20 +171,94 @@
     pointer-events: none;
     z-index: 1;
     border-radius: inherit;
-    background: radial-gradient(circle at 20% 40%, hsl(195 90% 80% / 0.25) 0%, transparent 60%),
-                conic-gradient(from 65deg at 60% 70%, hsl(220 50% 16% / 0.16) 0%, hsl(200 80% 80% / 0.2) 40%, transparent 100%);
-    mix-blend-mode: lighten;
-    opacity: 0.85;
+    background: 
+      radial-gradient(circle at 20% 40%, hsl(180 60% 85% / 0.2) 0%, transparent 60%),
+      conic-gradient(from 65deg at 60% 70%, hsl(220 50% 16% / 0.16) 0%, hsl(170 70% 80% / 0.15) 40%, transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
     animation: morph-crystal 8s infinite alternate cubic-bezier(.77,0,.18,1);
   }
+  
   .morph-crystal-overlay::after {
-    background: radial-gradient(circle at 80% 60%, hsl(0 0% 100% / 0.10) 0%, transparent 50%),
-                conic-gradient(from 120deg at 30% 20%, hsl(0 0% 100% / 0.25) 0%, hsl(195 80% 60% / 0.18) 60%, transparent 100%);
-    opacity: 0.65;
+    background: 
+      radial-gradient(circle at 80% 60%, hsl(160 50% 75% / 0.15) 0%, transparent 50%),
+      conic-gradient(from 120deg at 30% 20%, hsl(180 60% 85% / 0.2) 0%, hsl(170 70% 80% / 0.12) 60%, transparent 100%);
+    opacity: 0.5;
     animation-delay: 2.5s;
+    mix-blend-mode: overlay;
   }
 
-  /* Animaciones épicas */
+  /* Crystal button effects */
+  .btn-crystal {
+    background: hsl(180 60% 85% / 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(180 40% 40% / 0.3);
+    color: hsl(180 60% 85%);
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-crystal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, hsl(180 60% 85% / 0.2), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .btn-crystal:hover::before {
+    left: 100%;
+  }
+
+  .btn-crystal:hover {
+    background: hsl(180 60% 85% / 0.15);
+    border-color: hsl(180 40% 40% / 0.5);
+    box-shadow: var(--shadow-crystal);
+  }
+
+  /* Crystal card effects */
+  .card-crystal {
+    background: hsl(180 25% 12% / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(180 35% 35% / 0.2);
+    border-radius: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-crystal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(180 60% 85% / 0.4), transparent);
+  }
+
+  /* Crystal text effects */
+  .text-crystal-glow {
+    color: hsl(180 60% 85%);
+    text-shadow: 0 0 20px hsl(180 60% 85% / 0.5);
+  }
+
+  .text-crystal-lowgreen {
+    color: hsl(160 50% 75%);
+    text-shadow: 0 0 15px hsl(160 50% 75% / 0.4);
+  }
+
+  /* Crystal border animations */
+  .border-crystal {
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, hsl(180 35% 35% / 0.3), hsl(160 35% 35% / 0.2)) padding-box,
+                linear-gradient(135deg, hsl(180 60% 85% / 0.4), hsl(160 50% 75% / 0.3)) border-box;
+  }
+
+  /* Animaciones épicas mejoradas */
   .animate-float {
     animation: float 6s ease-in-out infinite;
     will-change: transform;
@@ -179,6 +269,11 @@
     will-change: box-shadow;
   }
 
+  .animate-crystal-shimmer {
+    animation: crystal-shimmer 8s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
   @keyframes float {
     0%, 100% { transform: translateY(0px) rotate(0deg); }
     50% { transform: translateY(-20px) rotate(2deg); }
@@ -186,10 +281,21 @@
 
   @keyframes pulse-glow {
     0%, 100% { 
-      box-shadow: 0 0 20px hsl(270 80% 60% / 0.3);
+      box-shadow: 0 0 20px hsl(180 60% 85% / 0.3);
     }
     50% { 
-      box-shadow: 0 0 40px hsl(270 80% 60% / 0.6), 0 0 80px hsl(195 80% 60% / 0.3);
+      box-shadow: 0 0 40px hsl(180 60% 85% / 0.6), 0 0 80px hsl(160 50% 75% / 0.3);
+    }
+  }
+
+  @keyframes crystal-shimmer {
+    0%, 100% {
+      transform: translateX(-100%) rotate(-5deg);
+      opacity: 0.3;
+    }
+    50% {
+      transform: translateX(100%) rotate(5deg);
+      opacity: 0.1;
     }
   }
 
@@ -215,5 +321,58 @@
   /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar con crystal theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(220 25% 8%);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, hsl(180 60% 85% / 0.4), hsl(160 50% 75% / 0.3));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, hsl(180 60% 85% / 0.6), hsl(160 50% 75% / 0.5));
+  }
+}
+
+/* Clases de utilidad adicionales para crystal */
+@layer components {
+  .bg-crystal-glow {
+    background-color: hsl(var(--crystal-glow));
+  }
+  
+  .bg-crystal-lowgreen {
+    background-color: hsl(var(--crystal-lowgreen));
+  }
+  
+  .text-crystal-glow {
+    color: hsl(var(--crystal-glow));
+  }
+  
+  .text-crystal-lowgreen {
+    color: hsl(var(--crystal-lowgreen));
+  }
+  
+  .border-crystal-glow {
+    border-color: hsl(var(--crystal-glow) / 0.3);
+  }
+  
+  .border-crystal-lowgreen {
+    border-color: hsl(var(--crystal-lowgreen) / 0.3);
+  }
+  
+  .shadow-crystal-glow {
+    box-shadow: 0 0 30px hsl(var(--crystal-glow) / 0.2);
+  }
+  
+  .shadow-crystal-lowgreen {
+    box-shadow: 0 0 30px hsl(var(--crystal-lowgreen) / 0.2);
   }
 }
