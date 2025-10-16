@@ -26,10 +26,10 @@
     --secondary-foreground: 0 0% 100%;
     --secondary-glow: 195 95% 70%;
 
-    --silver: 0 0% 80%;                    /* Silver brillante */
-    --silver-glow: 0 0% 95%;
+    --crystal: 250 25% 80%;                    /* Crystal-glow */
+    --crystal-glow: 245 70% 65%;
 
-    --crystal: 200 20% 95%;                /* Blanco cristalino */
+    --crystal: 200 20% 95%;                /* Crystal-glow */
     --crystal-glow: 220 80% 60% / 0.15;
 
     --muted: 220 15% 20%;
@@ -57,7 +57,7 @@
     
     /* Morphing Shadows */
     --shadow-quantum: 0 0 40px hsl(270 80% 60% / 0.3), 0 0 80px hsl(195 80% 60% / 0.2);
-    --shadow-silver: 0 0 30px hsl(0 0% 80% / 0.15), 0 0 60px hsl(210 40% 98% / 0.07);
+    --shadow-Aqua: 0 0 30px hsl(0 0% 80% / 0.15), 0 0 60px hsl(210 40% 98% / 0.07);
     --shadow-crystal: 0 0 60px hsl(200 20% 95% / 0.15), 0 0 120px hsl(220 80% 60% / 0.10);
 
     --shadow-neural: 0 10px 40px hsl(220 25% 5% / 0.5);
@@ -97,7 +97,7 @@
 
   h2 {
     @apply text-4xl md:text-5xl;
-    background: var(--gradient-silver);
+    background: var(--gradient-black);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -110,7 +110,7 @@
   .gradient-digital-era       { background: var(--gradient-digital-era); }
   .gradient-quantum           { background: var(--gradient-quantum); }
   .gradient-neural            { background: var(--gradient-neural); }
-  .gradient-silver            { background: var(--gradient-silver); }
+  .gradient-metal-blue        { background: var(--gradient-metal-blue); }
   .gradient-crystal           { background: var(--gradient-crystal); }
   .glow-quantum               { box-shadow: var(--shadow-quantum); }
   .glow-silver                { box-shadow: var(--shadow-silver); }
