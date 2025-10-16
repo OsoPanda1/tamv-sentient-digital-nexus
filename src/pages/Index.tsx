@@ -30,12 +30,13 @@ const Index = () => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [heroInitialized, setHeroInitialized] = useState(false);
   const mainContainerRef = useRef<HTMLDivElement>(null);
   const scrollTimeoutRef = useRef<NodeJS.Timeout>();
 
   // Información de las secciones para navegación mejorada
   const sections: SectionInfo[] = [
-    { id: "hero", name: "Inicio", color: "from-cyan-400 to-blue-500", progress: 0 },
+    { id: "hero", name: "Inicio", color: "from-crystal-glow to-crystal-lowgreen", progress: 0 },
     { id: "korima", name: "Kórima", color: "from-purple-400 to-indigo-500", progress: 10 },
     { id: "philosophy", name: "Filosofía", color: "from-pink-400 to-rose-500", progress: 20 },
     { id: "modules", name: "Módulos", color: "from-green-400 to-emerald-500", progress: 30 },
@@ -154,7 +155,8 @@ const Index = () => {
         "/fonts/Orbitron-Bold.woff2",
         "/fonts/Exo2-Medium.woff2",
         "/images/cosmic-bg.jpg",
-        "/audio/ambient-space.mp3"
+        "/audio/hero-ambient.mp3",
+        "/audio/cinematic-intro.mp3"
       ];
 
       preloadResources.forEach(resource => {
@@ -197,9 +199,9 @@ const Index = () => {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  // Efectos de partículas en el fondo
+  // Efectos de partículas en el fondo (solo para secciones no-hero)
   useEffect(() => {
-    if (showIntro || isLoading) return;
+    if (showIntro || isLoading || activeSection === "hero") return;
 
     const particlesContainer = document.getElementById("particles-container");
     if (!particlesContainer) return;
@@ -208,10 +210,10 @@ const Index = () => {
       const particle = document.createElement("div");
       const size = Math.random() * 4 + 1;
       const colors = [
-        "rgba(0, 247, 255, 0.7)",  // Cyan
-        "rgba(138, 43, 226, 0.7)", // Purple
-        "rgba(255, 42, 109, 0.7)", // Pink
-        "rgba(255, 215, 0, 0.7)"   // Gold
+        "rgba(180, 60, 85, 0.7)",  // Crystal Glow
+        "rgba(160, 50, 75, 0.7)",  // Crystal Lowgreen
+        "rgba(170, 70, 80, 0.7)",  // Crystal Accent
+        "rgba(140, 40, 65, 0.7)"   // Crystal Muted
       ];
       
       particle.style.cssText = `
@@ -239,7 +241,7 @@ const Index = () => {
     };
 
     // Crear partículas iniciales
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 30; i++) {
       setTimeout(createParticle, i * 150);
     }
 
@@ -251,7 +253,17 @@ const Index = () => {
       // Limpiar partículas existentes
       particlesContainer.innerHTML = '';
     };
-  }, [showIntro, isLoading]);
+  }, [showIntro, isLoading, activeSection]);
+
+  // Efecto para inicializar el Hero después del intro
+  useEffect(() => {
+    if (!showIntro && hasSeenIntro) {
+      const timer = setTimeout(() => {
+        setHeroInitialized(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [showIntro, hasSeenIntro]);
 
   const handleIntroComplete = useCallback(() => {
     try {
@@ -332,7 +344,7 @@ const Index = () => {
           .loader-orb {
             width: 80px;
             height: 80px;
-            background: radial-gradient(circle, #00F7FF 0%, #8A2BE2 50%, transparent 70%);
+            background: radial-gradient(circle, rgba(180, 60, 85, 0.8) 0%, rgba(160, 50, 75, 0.6) 50%, transparent 70%);
             border-radius: 50%;
             position: absolute;
             top: 50%;
@@ -345,9 +357,9 @@ const Index = () => {
             width: 100%;
             height: 100%;
             border: 3px solid transparent;
-            border-top: 3px solid #00F7FF;
-            border-right: 3px solid #8A2BE2;
-            border-bottom: 3px solid #FF2A6D;
+            border-top: 3px solid rgba(180, 60, 85, 0.8);
+            border-right: 3px solid rgba(160, 50, 75, 0.6);
+            border-bottom: 3px solid rgba(170, 70, 80, 0.7);
             border-radius: 50%;
             animation: spin 1.5s linear infinite;
             position: absolute;
@@ -359,7 +371,7 @@ const Index = () => {
             width: 160px;
             height: 160px;
             border: 2px solid transparent;
-            border-top: 2px solid #FFD700;
+            border-top: 2px solid rgba(180, 60, 85, 0.4);
             border-radius: 50%;
             position: absolute;
             top: -10px;
@@ -382,7 +394,7 @@ const Index = () => {
             position: absolute;
             width: 6px;
             height: 6px;
-            background: #00F7FF;
+            background: rgba(180, 60, 85, 0.8);
             border-radius: 50%;
             top: 50%;
             left: 50%;
@@ -404,10 +416,10 @@ const Index = () => {
           }
           
           .loading-title {
-            color: #00F7FF;
+            color: rgba(180, 60, 85, 1);
             font-size: 1.2rem;
             margin-bottom: 0.5rem;
-            text-shadow: 0 0 10px #00F7FF;
+            text-shadow: 0 0 10px rgba(180, 60, 85, 0.5);
           }
           
           .loading-subtitle {
@@ -451,13 +463,15 @@ const Index = () => {
 
   return (
     <div className="cosmic-experience" ref={mainContainerRef}>
-      {/* Efecto de gradiente interactivo basado en mouse */}
-      <div 
-        className="mouse-gradient"
-        style={{
-          background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(0, 247, 255, 0.1) 0%, transparent 50%)`
-        }}
-      />
+      {/* Efecto de gradiente interactivo basado en mouse (solo para secciones no-hero) */}
+      {activeSection !== "hero" && (
+        <div 
+          className="mouse-gradient"
+          style={{
+            background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(180, 60, 85, 0.1) 0%, transparent 50%)`
+          }}
+        />
+      )}
 
       {/* Barra de progreso del scroll mejorada */}
       <div className="scroll-progress-container">
@@ -488,8 +502,10 @@ const Index = () => {
         ))}
       </div>
 
-      {/* Contenedor de partículas */}
-      <div id="particles-container" className="particles-container"></div>
+      {/* Contenedor de partículas (solo para secciones no-hero) */}
+      {activeSection !== "hero" && (
+        <div id="particles-container" className="particles-container"></div>
+      )}
 
       {/* Navegación principal */}
       <Navigation activeSection={activeSection} />
@@ -573,7 +589,7 @@ const Index = () => {
         
         .scroll-progress-bar {
           height: 100%;
-          background: linear-gradient(90deg, #00F7FF, #8A2BE2, #FF2A6D);
+          background: linear-gradient(90deg, rgba(180, 60, 85, 0.8), rgba(160, 50, 75, 0.7), rgba(170, 70, 80, 0.6));
           transition: width 0.1s ease;
           position: relative;
         }
@@ -629,12 +645,12 @@ const Index = () => {
           width: 0;
           height: 0;
           border-radius: 50%;
-          background: rgba(0, 247, 255, 0.3);
+          background: rgba(180, 60, 85, 0.3);
           transition: all 0.3s ease;
         }
         
         .nav-dot:hover .dot-core {
-          background: rgba(0, 247, 255, 0.8);
+          background: rgba(180, 60, 85, 0.8);
           transform: scale(1.3);
         }
         
@@ -644,15 +660,15 @@ const Index = () => {
         }
         
         .nav-dot.active .dot-core {
-          background: #00F7FF;
+          background: rgba(180, 60, 85, 1);
           transform: scale(1.5);
-          box-shadow: 0 0 10px #00F7FF;
+          box-shadow: 0 0 10px rgba(180, 60, 85, 0.8);
         }
         
         .nav-dot.active .dot-glow {
           width: 24px;
           height: 24px;
-          background: rgba(0, 247, 255, 0.2);
+          background: rgba(180, 60, 85, 0.2);
           animation: pulseGlow 2s infinite;
         }
         
@@ -690,7 +706,7 @@ const Index = () => {
           bottom: -8px;
           left: 0;
           height: 2px;
-          background: linear-gradient(90deg, #00F7FF, transparent);
+          background: linear-gradient(90deg, rgba(180, 60, 85, 0.8), transparent);
           transition: width 0.3s ease;
           border-radius: 1px;
         }
