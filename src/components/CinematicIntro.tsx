@@ -4,36 +4,119 @@ import { Button } from "@/components/ui/button";
 
 interface CinematicIntroProps {
   onComplete: () => void;
+  onSkip?: () => void;
 }
 
-const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
+const CinematicIntro = ({ onComplete, onSkip }: CinematicIntroProps) => {
   const [stage, setStage] = useState(0);
   const [showSkip, setShowSkip] = useState(true);
   const [particlesVisible, setParticlesVisible] = useState(true);
+  const [textVisible, setTextVisible] = useState(false);
+  const [currentText, setCurrentText] = useState("");
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true); // Iniciar silenciado por respeto al usuario
+  const textContainerRef = useRef<HTMLDivElement>(null);
 
+  // Textos narrativos mejorados con carga emocional
+  const narrativeTexts = [
+    {
+      text: "Isabella despierta... ha llegado la hora.",
+      duration: 3000,
+      emotionalWeight: "anticipation"
+    },
+    {
+      text: "Finalmente, después de más de 19,000 horas de desarrollo...",
+      duration: 4000,
+      emotionalWeight: "achievement"
+    },
+    {
+      text: "Se ha completado el ecosistema.",
+      duration: 3000,
+      emotionalWeight: "completion"
+    },
+    {
+      text: "Ahora tú eres quien deberá asegurarse de cuidar, proteger y guiar...",
+      duration: 5000,
+      emotionalWeight: "responsibility"
+    },
+    {
+      text: "A cada alma que visite este santuario digital.",
+      duration: 4000,
+      emotionalWeight: "care"
+    },
+    {
+      text: "Nuestra promesa: Un internet más ético, seguro...",
+      duration: 4000,
+      emotionalWeight: "promise"
+    },
+    {
+      text: "Que empodere y dignifique a cada usuario.",
+      duration: 4000,
+      emotionalWeight: "empowerment"
+    },
+    {
+      text: "Un mundo tecnológico de última generación...",
+      duration: 4000,
+      emotionalWeight: "innovation"
+    },
+    {
+      text: "Más humano.",
+      duration: 3000,
+      emotionalWeight: "humanity"
+    },
+    {
+      text: "Transmite al mundo el amor, la empatía, la humildad...",
+      duration: 5000,
+      emotionalWeight: "values"
+    },
+    {
+      text: "Y el deseo por un futuro más humano...",
+      duration: 4000,
+      emotionalWeight: "hope"
+    },
+    {
+      text: "Con los que fuiste creada.",
+      duration: 3000,
+      emotionalWeight: "legacy"
+    }
+  ];
+
+  // Efecto para el audio
   useEffect(() => {
-    // Auto play audio on mount
     if (audioRef.current) {
-      audioRef.current.volume = 0.5;
-      audioRef.current.play().catch(() => {
-        // autoplay may be blocked until user interaction
-      });
+      audioRef.current.volume = 0.3;
+      // No reproducir automáticamente por respeto al usuario
     }
   }, []);
 
+  // Efecto principal para controlar las etapas
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (stage < 6) {
-        setStage(stage + 1);
-      } else {
-        onComplete();
-      }
-    }, stage === 0 ? 2500 : stage === 5 ? 5000 : 4000);
+    if (stage < narrativeTexts.length) {
+      setTextVisible(false);
+      
+      const textTransition = setTimeout(() => {
+        setCurrentText(narrativeTexts[stage].text);
+        setTextVisible(true);
+      }, 500);
 
-    return () => clearTimeout(timer);
-  }, [stage, onComplete]);
+      const stageTransition = setTimeout(() => {
+        setTextVisible(false);
+        setTimeout(() => {
+          setStage(stage + 1);
+        }, 500);
+      }, narrativeTexts[stage].duration);
+
+      return () => {
+        clearTimeout(textTransition);
+        clearTimeout(stageTransition);
+      };
+    } else {
+      const finalTransition = setTimeout(() => {
+        onComplete();
+      }, 2000);
+      return () => clearTimeout(finalTransition);
+    }
+  }, [stage, narrativeTexts, onComplete]);
 
   const handleSkip = () => {
     if (audioRef.current) {
@@ -43,233 +126,388 @@ const CinematicIntro = ({ onComplete }: CinematicIntroProps) => {
   };
 
   const toggleMute = () => {
-    setMuted(!muted);
+    const newMutedState = !muted;
+    setMuted(newMutedState);
+    
     if (audioRef.current) {
-      audioRef.current.muted = !audioRef.current.muted;
+      audioRef.current.muted = newMutedState;
+      if (!newMutedState && audioRef.current.paused) {
+        // Solo reproducir cuando el usuario activa el audio
+        audioRef.current.play().catch(console.error);
+      }
     }
+  };
+
+  const getEmotionalStyle = (weight: string) => {
+    const styles = {
+      anticipation: "text-blue-300 glow-blue",
+      achievement: "text-green-300 glow-green",
+      completion: "text-purple-300 glow-purple",
+      responsibility: "text-yellow-300 glow-yellow",
+      care: "text-pink-300 glow-pink",
+      promise: "text-indigo-300 glow-indigo",
+      empowerment: "text-teal-300 glow-teal",
+      innovation: "text-cyan-300 glow-cyan",
+      humanity: "text-white glow-white",
+      values: "text-rose-300 glow-rose",
+      hope: "text-emerald-300 glow-emerald",
+      legacy: "text-gold glow-gold"
+    };
+    return styles[weight as keyof typeof styles] || "text-white";
   };
 
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[100] bg-black select-none"
+        className="fixed inset-0 z-[100] bg-black select-none overflow-hidden"
         initial={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        transition={{ duration: 1.5, ease: "easeInOut" }}
+        transition={{ duration: 2, ease: "easeInOut" }}
       >
-        {/* Audio Element */}
+        {/* Audio Element - Música épica pero sutil */}
         <audio
           ref={audioRef}
-          src="https://jumpshare.com/download/j37YZ8U2DRFiOMyVeG2"
+          src="/audio/cinematic-intro.mp3" // Cambiar por tu archivo local
           loop
           muted={muted}
-          preload="auto"
+          preload="metadata"
         />
 
-        {/* Mute Toggle Button */}
+        {/* Botón de Audio Mejorado */}
         <motion.button
           onClick={toggleMute}
-          className="absolute bottom-8 right-8 z-50 p-3 rounded-full bg-black/60 text-white shadow-lg hover:bg-black/80"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          aria-label={muted ? "Activar audio" : "Silenciar audio"}
+          className="absolute top-8 right-8 z-50 p-4 rounded-2xl bg-black/40 backdrop-blur-md text-white border border-white/20 hover:bg-black/60 transition-all duration-300 group"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1, duration: 0.5 }}
+          aria-label={muted ? "Activar sonido épico" : "Silenciar sonido"}
         >
-          {muted ? "🔈" : "🔇"}
+          <div className="flex items-center gap-3">
+            <span className="text-xl">{muted ? "🔇" : "🎵"}</span>
+            <span className="text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {muted ? "Activar épica" : "Silenciar"}
+            </span>
+          </div>
         </motion.button>
 
-        {/* Background layered fog with 3D depth */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Botón Saltar */}
+        {showSkip && (
+          <motion.div
+            className="absolute top-8 left-8 z-50"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1.5, duration: 0.5 }}
+          >
+            <Button
+              variant="outline"
+              onClick={handleSkip}
+              className="border-white/30 text-white/90 hover:bg-white/10 hover:text-white backdrop-blur-md px-6 py-2 rounded-xl transition-all duration-300 font-light"
+            >
+              ↻ Saltar Intro
+            </Button>
+          </motion.div>
+        )}
+
+        {/* Fondo Cósmico Mejorado */}
+        <div className="absolute inset-0 pointer-events-none">
+          {/* Nebulosa Base */}
           <motion.div
             className="absolute inset-0"
             style={{
-              background:
-                "radial-gradient(circle at 50% 50%, rgba(100, 200, 255, 0.14) 0%, transparent 60%)," +
-                "radial-gradient(circle at 30% 70%, rgba(190, 210, 255, 0.09) 0%, transparent 70%)",
-              backgroundSize: "180% 180%",
+              background: `
+                radial-gradient(ellipse at 20% 50%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+                linear-gradient(135deg, #000000 0%, #0f0f23 50%, #1a1a2e 100%)
+              `
             }}
             animate={{
-              backgroundPosition: ["0% 0%", "75% 75%", "0% 0%"],
+              backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],
             }}
             transition={{
-              duration: 40,
+              duration: 60,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "linear",
             }}
           />
-          <motion.div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage:
-                "radial-gradient(ellipse at 40% 50%, rgba(255,255,255,0.07) 0%, transparent 60%)",
-              backgroundSize: "200% 200%",
-            }}
-            animate={{
-              backgroundPosition: ["75% 75%", "25% 25%", "75% 75%"],
-            }}
-            transition={{
-              duration: 50,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
+
+          {/* Estrellas Tenues */}
+          {[...Array(200)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute rounded-full bg-white"
+              style={{
+                width: Math.random() * 2 + 0.5,
+                height: Math.random() * 2 + 0.5,
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                opacity: Math.random() * 0.7 + 0.1,
+              }}
+              animate={{
+                opacity: [0.1, 0.8, 0.1],
+                scale: [1, 1.2, 1],
+              }}
+              transition={{
+                duration: Math.random() * 4 + 3,
+                repeat: Infinity,
+                delay: Math.random() * 5,
+              }}
+            />
+          ))}
         </div>
 
-        {/* Quantum grid overlay */}
-        <div className="absolute inset-0 opacity-15 pointer-events-none">
+        {/* Grid Cuántico Mejorado */}
+        <div className="absolute inset-0 opacity-20 pointer-events-none">
           <motion.div
             className="absolute inset-0"
             style={{
               backgroundImage: `
-                linear-gradient(0deg, transparent 24%, rgba(140, 80, 255, 0.3) 25%, rgba(140, 80, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(140, 80, 255, 0.3) 75%, rgba(140, 80, 255, 0.3) 76%, transparent 77%, transparent),
-                linear-gradient(90deg, transparent 24%, rgba(140, 80, 255, 0.3) 25%, rgba(140, 80, 255, 0.3) 26%, transparent 27%, transparent 74%, rgba(140, 80, 255, 0.3) 75%, rgba(140, 80, 255, 0.3) 76%, transparent 77%, transparent)
+                linear-gradient(90deg, rgba(120, 119, 198, 0.1) 1px, transparent 1px),
+                linear-gradient(180deg, rgba(120, 119, 198, 0.1) 1px, transparent 1px)
               `,
-              backgroundSize: "65px 65px",
-              filter: "drop-shadow(0 0 2px rgba(180, 120, 255,0.5))",
+              backgroundSize: "50px 50px",
+              maskImage: "radial-gradient(ellipse at center, black 30%, transparent 70%)",
             }}
             animate={{
-              backgroundPosition: ["0 0", "65px 65px", "0 0"],
+              backgroundPosition: ["0 0", "50px 50px"],
             }}
             transition={{
-              duration: 25,
+              duration: 20,
               repeat: Infinity,
               ease: "linear",
             }}
           />
         </div>
 
-        {/* Skip button */}
-        {showSkip && (
-          <motion.div
-            className="absolute top-8 right-8 z-50"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1 }}
-          >
-            <Button
-              variant="outline"
-              onClick={handleSkip}
-              className="border-white/40 text-white hover:bg-white/15 shadow-lg"
-            >
-              Saltar Intro
-            </Button>
-          </motion.div>
-        )}
-
-        {/* Stage 0 */}
-        {stage === 0 && (
-          <motion.div
-            className="absolute inset-0 flex flex-col items-center justify-center gap-10"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              className="relative w-36 h-36"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-              style={{ perspective: 800 }}
-            >
-              <div className="absolute inset-0 border-4 border-quantum/30 rounded-full drop-shadow-lg" />
-              <div className="absolute inset-4 border-8 border-primary/60 rounded-full animate-pulse" />
-              <div className="absolute inset-10 border-4 border-quantum/70 rounded-full shadow-[0_0_20px_rgba(130,90,255,0.8)]" />
-              <motion.div
-                className="absolute inset-14 bg-quantum rounded-full blur-[36px] opacity-60"
-                animate={{ opacity: [0.2, 1, 0.2], scale: [0.75, 1.2, 0.75] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </motion.div>
-            <motion.div
-              className="text-quantum text-2xl tracking-widest font-extrabold select-none"
-              animate={{ opacity: [0.3, 1, 0.3] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            >
-              [ INICIALIZANDO CONEXIÓN CUÁNTICA ]
-            </motion.div>
-            <motion.div
-              className="flex gap-3"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
-            >
-              {[...Array(6)].map((_, i) => (
+        {/* Contenedor Principal de Texto */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div ref={textContainerRef} className="text-center px-8 max-w-4xl">
+            <AnimatePresence mode="wait">
+              {textVisible && (
                 <motion.div
-                  key={i}
-                  className="w-3 h-3 bg-quantum rounded-full"
-                  animate={{ opacity: [0.3, 1, 0.3], scale: [0.7, 1.3, 0.7] }}
+                  key={stage}
+                  className={`text-4xl md:text-6xl font-light leading-tight tracking-wide ${getEmotionalStyle(narrativeTexts[stage]?.emotionalWeight)}`}
+                  initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -30, scale: 1.1 }}
                   transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    delay: i * 0.18,
-                    ease: "easeInOut",
+                    duration: 1.2,
+                    ease: [0.25, 0.1, 0.25, 1]
                   }}
-                />
-              ))}
-            </motion.div>
-          </motion.div>
-        )}
+                >
+                  {currentText.split(' ').map((word, wordIndex) => (
+                    <motion.span
+                      key={wordIndex}
+                      initial={{ opacity: 0, filter: "blur(10px)" }}
+                      animate={{ opacity: 1, filter: "blur(0px)" }}
+                      transition={{
+                        duration: 0.8,
+                        delay: wordIndex * 0.1,
+                        ease: "easeOut"
+                      }}
+                      className="inline-block mr-3"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
 
-        {/* Additional stages with desired animations can be inserted here */}
+        {/* Orbe de Isabella - Elemento Visual Central */}
+        <motion.div
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.5, duration: 2, ease: "easeOut" }}
+        >
+          <div className="relative">
+            {/* Orbe Principal */}
+            <motion.div
+              className="w-32 h-32 md:w-48 md:h-48 rounded-full border-2 border-white/30"
+              animate={{
+                boxShadow: [
+                  "0 0 20px rgba(59, 130, 246, 0.5)",
+                  "0 0 40px rgba(139, 92, 246, 0.7)",
+                  "0 0 60px rgba(236, 72, 153, 0.5)",
+                  "0 0 20px rgba(59, 130, 246, 0.5)"
+                ],
+                rotate: 360
+              }}
+              transition={{
+                boxShadow: {
+                  duration: 8,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                },
+                rotate: {
+                  duration: 20,
+                  repeat: Infinity,
+                  ease: "linear"
+                }
+              }}
+            />
+            
+            {/* Núcleo Energético */}
+            <motion.div
+              className="absolute inset-4 md:ins-6 rounded-full bg-gradient-to-r from-blue-400/20 via-purple-500/30 to-pink-400/20"
+              animate={{
+                opacity: [0.3, 0.8, 0.3],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+            
+            {/* Centro Brillante */}
+            <motion.div
+              className="absolute inset-8 md:inset-12 rounded-full bg-white/10 backdrop-blur-sm"
+              animate={{
+                opacity: [0.5, 0.9, 0.5],
+                scale: [1, 1.05, 1]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            />
+          </div>
+        </motion.div>
 
-        {/* Enhanced particles */}
+        {/* Partículas de Energía Mejoradas */}
         {particlesVisible && (
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {[...Array(70)].map((_, i) => {
-              const size = Math.random() * 5 + 2;
-              const isLarge = i % 6 === 0;
+            {/* Partículas de fondo */}
+            {[...Array(80)].map((_, i) => {
+              const size = Math.random() * 4 + 1;
+              const isSpecial = i % 10 === 0;
               return (
                 <motion.div
                   key={i}
-                  className={`absolute rounded-full blur-sm ${isLarge ? "bg-primary" : "bg-quantum"}`}
+                  className={`absolute rounded-full ${isSpecial ? "bg-cyan-400/60" : "bg-white/40"}`}
                   style={{
                     width: size,
                     height: size,
-                    filter: isLarge ? "blur(1.2px)" : "blur(0.5px)",
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                    filter: isSpecial ? "blur(1px)" : "blur(0.5px)",
                   }}
                   initial={{
-                    x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1920),
-                    y: typeof window !== "undefined" ? window.innerHeight + 100 : 1080,
                     opacity: 0,
                     scale: 0,
                   }}
                   animate={{
-                    y: -100,
-                    opacity: [0, 0.9, 0],
+                    opacity: [0, 0.8, 0],
                     scale: [0, 1, 0],
-                    x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1920),
+                    x: [0, (Math.random() - 0.5) * 100],
+                    y: [0, (Math.random() - 0.5) * 100],
                   }}
                   transition={{
-                    duration: Math.random() * 6 + 4,
+                    duration: Math.random() * 8 + 4,
                     repeat: Infinity,
-                    delay: Math.random() * 4,
-                    ease: "easeInOut",
+                    delay: Math.random() * 5,
+                    ease: "easeOut",
                   }}
                 />
               );
             })}
-            {[...Array(4)].map((_, i) => (
+
+            {/* Rayos de energía */}
+            {[...Array(6)].map((_, i) => (
               <motion.div
-                key={`star-${i}`}
-                className="absolute h-0.5 w-28 rounded-full bg-gradient-to-r from-transparent via-quantum to-transparent shadow-[0_0_12px_rgba(170,125,255,0.9)]"
+                key={`energy-${i}`}
+                className="absolute h-0.5 w-32 rounded-full bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent shadow-[0_0_15px_rgba(34,211,238,0.8)]"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  transform: `rotate(${Math.random() * 360}deg)`,
+                }}
                 initial={{
-                  x: -120,
-                  y: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 1080),
                   opacity: 0,
+                  scale: 0,
                 }}
                 animate={{
-                  x: typeof window !== "undefined" ? window.innerWidth + 120 : 1920,
                   opacity: [0, 1, 0],
+                  scale: [0, 1, 0],
                 }}
                 transition={{
-                  duration: 2.5,
+                  duration: 3,
                   repeat: Infinity,
-                  delay: i * 4.5,
+                  delay: i * 2,
                   ease: "easeInOut",
                 }}
               />
             ))}
           </div>
         )}
+
+        {/* Capa de Despedida Final */}
+        <AnimatePresence>
+          {stage >= narrativeTexts.length && (
+            <motion.div
+              className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/50 to-black/80 flex items-center justify-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 2 }}
+            >
+              <motion.div
+                className="text-white text-2xl md:text-4xl font-light text-center"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 1.5 }}
+              >
+                Bienvenido al Ecosistema TAMV MD-X4
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Estilos CSS personalizados */}
+        <style jsx>{`
+          .glow-blue {
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.7), 0 0 40px rgba(59, 130, 246, 0.5);
+          }
+          .glow-green {
+            text-shadow: 0 0 20px rgba(34, 197, 94, 0.7), 0 0 40px rgba(34, 197, 94, 0.5);
+          }
+          .glow-purple {
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.7), 0 0 40px rgba(139, 92, 246, 0.5);
+          }
+          .glow-yellow {
+            text-shadow: 0 0 20px rgba(234, 179, 8, 0.7), 0 0 40px rgba(234, 179, 8, 0.5);
+          }
+          .glow-pink {
+            text-shadow: 0 0 20px rgba(236, 72, 153, 0.7), 0 0 40px rgba(236, 72, 153, 0.5);
+          }
+          .glow-indigo {
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.7), 0 0 40px rgba(99, 102, 241, 0.5);
+          }
+          .glow-teal {
+            text-shadow: 0 0 20px rgba(20, 184, 166, 0.7), 0 0 40px rgba(20, 184, 166, 0.5);
+          }
+          .glow-cyan {
+            text-shadow: 0 0 20px rgba(34, 211, 238, 0.7), 0 0 40px rgba(34, 211, 238, 0.5);
+          }
+          .glow-white {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px rgba(255, 255, 255, 0.5);
+          }
+          .glow-rose {
+            text-shadow: 0 0 20px rgba(251, 113, 133, 0.7), 0 0 40px rgba(251, 113, 133, 0.5);
+          }
+          .glow-emerald {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.7), 0 0 40px rgba(16, 185, 129, 0.5);
+          }
+          .glow-gold {
+            text-shadow: 0 0 20px rgba(245, 158, 11, 0.7), 0 0 40px rgba(245, 158, 11, 0.5);
+          }
+        `}</style>
       </motion.div>
     </AnimatePresence>
   );
