@@ -24,10 +24,12 @@ const Navigation = () => {
     { name: "Ecosistema", href: "/ecosystem" },
     { name: "Arquitectura", href: "/architecture" },
     { name: "Seguridad", href: "/security" },
-    { name: "Casos de Uso", href: "/use-cases" },
     { name: "Isabella AI", href: "/isabella" },
+    { name: "Anubis", href: "/anubis" },
+    { name: "KAOS Audio", href: "/kaos-audio" },
+    { name: "Quantum Render", href: "/quantum-render" },
+    { name: "Casos de Uso", href: "/use-cases" },
     { name: "Roadmap", href: "/roadmap" },
-    { name: "Blog", href: "/blog" },
   ];
 
   const isActive = (href: string) => location.pathname === href;

@@ -13,6 +13,9 @@ import ArchitecturePage from "./pages/ArchitecturePage";
 import SecurityPage from "./pages/SecurityPage";
 import UseCasesPage from "./pages/UseCasesPage";
 import IsabellaPage from "./pages/IsabellaPage";
+import AnubisPage from "./pages/AnubisPage";
+import KaosAudioPage from "./pages/KaosAudioPage";
+import QuantumRenderPage from "./pages/QuantumRenderPage";
 import RoadmapPage from "./pages/RoadmapPage";
 import BlogPage from "./pages/BlogPage";
 import NotFound from "./pages/NotFound";
@@ -38,6 +41,9 @@ const App = () => (
             <Route path="/security" element={<><Navigation /><SecurityPage /><Footer /></>} />
             <Route path="/use-cases" element={<><Navigation /><UseCasesPage /><Footer /></>} />
             <Route path="/isabella" element={<><Navigation /><IsabellaPage /><Footer /></>} />
+            <Route path="/anubis" element={<><Navigation /><AnubisPage /><Footer /></>} />
+            <Route path="/kaos-audio" element={<><Navigation /><KaosAudioPage /><Footer /></>} />
+            <Route path="/quantum-render" element={<><Navigation /><QuantumRenderPage /><Footer /></>} />
             <Route path="/roadmap" element={<><Navigation /><RoadmapPage /><Footer /></>} />
             <Route path="/blog" element={<><Navigation /><BlogPage /><Footer /></>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
