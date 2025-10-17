@@ -319,7 +319,7 @@ const Index = () => {
           <div className="loading-title">INICIALIZANDO TAMV MD-X4™</div>
           <div className="loading-subtitle">Preparando experiencia de civilización digital...</div>
         </div>
-        <style jsx>{`
+        <style>{`
           .cosmic-loading-screen {
             position: fixed;
             top: 0;
@@ -508,7 +508,7 @@ const Index = () => {
       )}
 
       {/* Navegación principal */}
-      <Navigation activeSection={activeSection} />
+      <Navigation />
       
       {/* Secciones de contenido */}
       <div id="hero">
@@ -557,7 +557,7 @@ const Index = () => {
       
       <Footer />
 
-      <style jsx>{`
+      <style>{`
         .cosmic-experience {
           min-height: 100vh;
           position: relative;

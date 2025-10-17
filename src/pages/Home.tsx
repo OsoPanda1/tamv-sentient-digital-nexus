@@ -473,7 +473,7 @@ const Hero = () => {
       </div>
 
       {/* Estilos CSS personalizados */}
-      <style jsx>{`
+      <style>{`
         .bg-cosmic {
           background: 
             radial-gradient(ellipse at 20% 50%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),

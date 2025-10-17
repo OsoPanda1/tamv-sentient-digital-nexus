@@ -780,8 +780,8 @@ const CinematicIntro = ({ onComplete, onSkip }: CinematicIntroProps) => {
           )}
         </AnimatePresence>
 
-        {/* Estilos CSS personalizados */}
-        <style jsx>{`
+      {/* Estilos CSS personalizados */}
+      <style>{`
           .glow-system {
             text-shadow: 0 0 30px rgba(180, 60, 85, 0.8), 0 0 60px rgba(180, 60, 85, 0.6);
           }
