@@ -14,7 +14,248 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audio_experiences: {
+        Row: {
+          audio_url: string | null
+          created_at: string | null
+          description: string | null
+          duration_seconds: number | null
+          haptic_pattern: Json | null
+          id: string
+          is_public: boolean | null
+          play_count: number | null
+          spatial_config: Json | null
+          title: string
+          user_id: string | null
+        }
+        Insert: {
+          audio_url?: string | null
+          created_at?: string | null
+          description?: string | null
+          duration_seconds?: number | null
+          haptic_pattern?: Json | null
+          id?: string
+          is_public?: boolean | null
+          play_count?: number | null
+          spatial_config?: Json | null
+          title: string
+          user_id?: string | null
+        }
+        Update: {
+          audio_url?: string | null
+          created_at?: string | null
+          description?: string | null
+          duration_seconds?: number | null
+          haptic_pattern?: Json | null
+          id?: string
+          is_public?: boolean | null
+          play_count?: number | null
+          spatial_config?: Json | null
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      dream_spaces: {
+        Row: {
+          configuration: Json | null
+          created_at: string | null
+          creator_id: string | null
+          description: string | null
+          id: string
+          is_public: boolean | null
+          name: string
+          quantum_state: Json | null
+          space_type: string
+          updated_at: string | null
+          visit_count: number | null
+        }
+        Insert: {
+          configuration?: Json | null
+          created_at?: string | null
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          name: string
+          quantum_state?: Json | null
+          space_type: string
+          updated_at?: string | null
+          visit_count?: number | null
+        }
+        Update: {
+          configuration?: Json | null
+          created_at?: string | null
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          name?: string
+          quantum_state?: Json | null
+          space_type?: string
+          updated_at?: string | null
+          visit_count?: number | null
+        }
+        Relationships: []
+      }
+      isabella_conversations: {
+        Row: {
+          consciousness_state: Json | null
+          created_at: string | null
+          emotional_profile: Json | null
+          id: string
+          title: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          consciousness_state?: Json | null
+          created_at?: string | null
+          emotional_profile?: Json | null
+          id?: string
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          consciousness_state?: Json | null
+          created_at?: string | null
+          emotional_profile?: Json | null
+          id?: string
+          title?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      isabella_messages: {
+        Row: {
+          content: string
+          conversation_id: string | null
+          created_at: string | null
+          embedding: string | null
+          emotional_tone: Json | null
+          id: string
+          role: string
+        }
+        Insert: {
+          content: string
+          conversation_id?: string | null
+          created_at?: string | null
+          embedding?: string | null
+          emotional_tone?: Json | null
+          id?: string
+          role: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string | null
+          created_at?: string | null
+          embedding?: string | null
+          emotional_tone?: Json | null
+          id?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "isabella_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "isabella_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          consciousness_level: number | null
+          created_at: string | null
+          digital_sovereignty_score: number | null
+          full_name: string | null
+          id: string
+          updated_at: string | null
+          username: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          consciousness_level?: number | null
+          created_at?: string | null
+          digital_sovereignty_score?: number | null
+          full_name?: string | null
+          id: string
+          updated_at?: string | null
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          consciousness_level?: number | null
+          created_at?: string | null
+          digital_sovereignty_score?: number | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
+      quantum_metrics: {
+        Row: {
+          id: string
+          metadata: Json | null
+          metric_type: string
+          recorded_at: string | null
+          value: number
+        }
+        Insert: {
+          id?: string
+          metadata?: Json | null
+          metric_type: string
+          recorded_at?: string | null
+          value: number
+        }
+        Update: {
+          id?: string
+          metadata?: Json | null
+          metric_type?: string
+          recorded_at?: string | null
+          value?: number
+        }
+        Relationships: []
+      }
+      security_events: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          event_type: string
+          id: string
+          metadata: Json | null
+          resolved: boolean | null
+          severity: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          event_type: string
+          id?: string
+          metadata?: Json | null
+          resolved?: boolean | null
+          severity: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          event_type?: string
+          id?: string
+          metadata?: Json | null
+          resolved?: boolean | null
+          severity?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
