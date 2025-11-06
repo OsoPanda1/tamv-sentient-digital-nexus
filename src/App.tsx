@@ -33,7 +33,7 @@ const App = () => (
         <AnimatePresence mode="wait">
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/home" element={<><Navigation /><Home /><Footer /></>} />
+            <Route path="/home" element={<Index />} />
             <Route path="/korima" element={<><Navigation /><KorimaPage /><Footer /></>} />
             <Route path="/philosophy" element={<><Navigation /><PhilosophyPage /><Footer /></>} />
             <Route path="/ecosystem" element={<><Navigation /><EcosystemPage /><Footer /></>} />

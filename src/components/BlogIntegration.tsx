@@ -51,7 +51,7 @@ const BlogIntegration = () => {
             </div>
 
             <Button 
-              variant="hero" 
+              variant="default" 
               className="w-full"
               onClick={() => window.open('https://tamvonlinenetwork.blogspot.com', '_blank')}
             >
@@ -89,7 +89,7 @@ const BlogIntegration = () => {
               </a>
             </div>
 
-            <Button variant="quantum" className="w-full">
+            <Button variant="secondary" className="w-full">
               Explorar Documentación
             </Button>
           </Card>
