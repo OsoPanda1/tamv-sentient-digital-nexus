@@ -153,8 +153,14 @@ const SecurityInfrastructure = () => {
               >
                 <div className="p-6">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-10 h-10 rounded-xl bg-${layer.color}/20 flex items-center justify-center`}>
-                      <Icon className={`w-5 h-5 text-${layer.color}`} />
+                    <div 
+                      className="w-10 h-10 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `hsl(var(--${layer.color}) / 0.2)` }}
+                    >
+                      <Icon 
+                        className="w-5 h-5"
+                        style={{ color: `hsl(var(--${layer.color}))` }}
+                      />
                     </div>
                     <h3 className="text-xl font-bold">Capa {index + 1}: {layer.layer}</h3>
                   </div>

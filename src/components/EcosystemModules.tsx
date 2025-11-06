@@ -74,8 +74,16 @@ const EcosystemModules = () => {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="flex items-start justify-between">
-                  <div className={`w-14 h-14 rounded-2xl bg-${module.color}/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className={`w-7 h-7 text-${module.color}`} />
+                  <div 
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+                    style={{ 
+                      backgroundColor: `hsl(var(--${module.color}) / 0.2)` 
+                    }}
+                  >
+                    <Icon 
+                      className="w-7 h-7" 
+                      style={{ color: `hsl(var(--${module.color}))` }}
+                    />
                   </div>
                 </div>
 

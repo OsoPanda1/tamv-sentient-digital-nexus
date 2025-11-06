@@ -217,8 +217,14 @@ const QuantumRenderPage = () => {
                   transition={{ delay: index * 0.1 }}
                 >
                   <Card className="glass-effect p-6 h-full hover:glow-quantum transition-all duration-300 group">
-                    <div className={`w-12 h-12 rounded-xl bg-${feature.color}/20 flex items-center justify-center group-hover:scale-110 transition-transform mb-4`}>
-                      <Icon className={`w-6 h-6 text-${feature.color}`} />
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform mb-4"
+                      style={{ backgroundColor: `hsl(var(--${feature.color}) / 0.2)` }}
+                    >
+                      <Icon 
+                        className="w-6 h-6"
+                        style={{ color: `hsl(var(--${feature.color}))` }}
+                      />
                     </div>
                     <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
                     <p className="text-muted-foreground text-sm">

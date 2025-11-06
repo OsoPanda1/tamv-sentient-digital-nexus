@@ -164,7 +164,8 @@ const AnubisPage = () => {
                   </div>
                   <div className="mt-4 h-2 bg-background rounded-full overflow-hidden">
                     <motion.div
-                      className={`h-full bg-${metric.color}`}
+                      className="h-full"
+                      style={{ backgroundColor: `hsl(var(--${metric.color}))` }}
                       initial={{ width: 0 }}
                       animate={{ width: `${metric.value}%` }}
                       transition={{ duration: 1, delay: index * 0.1 }}

@@ -161,10 +161,19 @@ const IsabellaPage = () => {
                 >
                   <Card className="glass-effect p-6 h-full hover:glow-quantum transition-all duration-300 group">
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`w-12 h-12 rounded-xl bg-${feature.color}/20 flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                        <Icon className={`w-6 h-6 text-${feature.color}`} />
+                      <div 
+                        className="w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform"
+                        style={{ backgroundColor: `hsl(var(--${feature.color}) / 0.2)` }}
+                      >
+                        <Icon 
+                          className="w-6 h-6"
+                          style={{ color: `hsl(var(--${feature.color}))` }}
+                        />
                       </div>
-                      <div className={`text-2xl font-bold text-${feature.color}`}>
+                      <div 
+                        className="text-2xl font-bold"
+                        style={{ color: `hsl(var(--${feature.color}))` }}
+                      >
                         {feature.metric}
                       </div>
                     </div>

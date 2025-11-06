@@ -213,8 +213,14 @@ const GlobalUseCases = () => {
               >
                 <div className="p-6 space-y-6">
                   <div className="flex items-center gap-4">
-                    <div className={`w-12 h-12 rounded-xl bg-${sector.color}/20 flex items-center justify-center`}>
-                      <Icon className={`w-6 h-6 text-${sector.color}`} />
+                    <div 
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{ backgroundColor: `hsl(var(--${sector.color}) / 0.2)` }}
+                    >
+                      <Icon 
+                        className="w-6 h-6"
+                        style={{ color: `hsl(var(--${sector.color}))` }}
+                      />
                     </div>
                     <h3 className="text-2xl font-bold">{sector.sector}</h3>
                   </div>
